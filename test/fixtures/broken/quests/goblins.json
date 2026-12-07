@@ -1,0 +1,28 @@
+{
+ "id": "goblins",
+ "title": {
+  "ko": "고블린 퇴치",
+  "en": "Goblin Trouble"
+ },
+ "giver": "gunner",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "dragon",
+   "need": 3
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 60,
+  "items": [
+   "potion"
+  ]
+ },
+ "dialogue": {
+  "none": "gunner",
+  "active": "gunner",
+  "ready": "gunner",
+  "claimed": "gunner"
+ }
+}

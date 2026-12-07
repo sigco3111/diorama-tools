@@ -1,0 +1,38 @@
+{
+  "id": "harbor", "node": "harbor", "kind": "town", "schema": 1,
+  "name": { "ko": "이음 항구", "en": "Seam Harbor" },
+  "grid": { "X": 48, "Y": 24, "Z": 32, "vs": 0.25 },
+  "generator": { "type": "isle", "seed": 7, "edge": 0.96, "heightBase": 14, "heightAmp": [1.2, 1.2], "palette": "grass", "trees": { "density": 0.03, "region": [4, 4, 44, 11] }, "note": "same shape/height rule as sample/island.js makeIsland so existing field() keeps working" },
+  "zones": [
+    { "id": "dock",   "type": "path",  "rect": [2, 14, 10, 18], "note": "arrival pier, west" },
+    { "id": "road",   "type": "path",  "rect": [10, 15, 40, 17] },
+    { "id": "plaza",  "type": "safe",  "rect": [18, 12, 30, 21], "note": "town center, no encounters" },
+    { "id": "market", "type": "safe",  "rect": [30, 14, 40, 20] },
+    { "id": "mine_trail", "type": "path", "rect": [35, 8, 38, 15] },
+    { "id": "fort_trail", "type": "path", "rect": [35, 17, 38, 25] },
+    { "id": "shore_meadow", "type": "explore", "rect": [8, 20, 18, 26], "note": "optional corner: chest, no combat" }
+  ],
+  "spawns": [
+    { "id": "start", "pos": [5, 16], "facing": [1, 0] },
+    { "id": "from_mine", "pos": [37, 9], "facing": [0, 1] },
+    { "id": "from_fort", "pos": [37, 24], "facing": [0, -1] }
+  ],
+  "npcs": [
+    { "id": "huntress", "sprite": "lm_hu2", "pos": [6, 14], "facing": [1, 0], "dialogue": "gunner", "bodyH": 1.0, "role": "ally_recruit" },
+    { "id": "wanderer", "sprite": "lm_wz", "pos": [37, 17], "facing": [-1, 0], "dialogue": "wanderer", "bodyH": 1.15, "role": "ally_recruit" },
+    { "id": "merchant", "sprite": "lm_hk2", "pos": [22, 19], "facing": [1, -0.3], "dialogue": "merchant_todo", "bodyH": 1.1, "role": "shop", "note": "dialogue id to be written by scenario owner" }
+  ],
+  "exits": [
+    { "id": "to_mine", "pos": [37, 8], "radius": 1.5, "toNode": "mine", "toMap": "mine", "toSpawn": "from_harbor", "requires": null },
+    { "id": "to_fort", "pos": [37, 25], "radius": 1.5, "toNode": "fort", "toMap": "fort", "toSpawn": "from_harbor", "requires": { "flag": "mine_cleared" }, "lockedHint": { "ko": "아직 길이 이어지지 않았다.", "en": "The way is not open yet." } }
+  ],
+  "props": [
+    { "id": "chest_shore", "type": "chest", "pos": [12, 23], "loot": { "item": "potion", "count": 2 }, "flag": "chest_harbor_shore" },
+    { "id": "seam_beacon", "type": "save_point", "pos": [24, 16] }
+  ],
+  "events": [
+    { "id": "harbor_intro", "anchor": [5, 16], "trigger": { "type": "enter", "once": true }, "script": "harbor_intro" },
+    { "id": "mine_gate", "anchor": [37, 10], "trigger": { "type": "talk", "target": "huntress" }, "script": "mine_gate_todo" }
+  ],
+  "encounters": null
+}

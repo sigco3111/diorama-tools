@@ -1,0 +1,43 @@
+{
+ "id": "harbor_intro",
+ "skippable": true,
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "pos": [
+     5,
+     16
+    ]
+   },
+   "duration": 1
+  },
+  {
+   "type": "dialogue",
+   "ref": "gunner"
+  },
+  {
+   "type": "set",
+   "flag": "mine_cleared"
+  },
+  {
+   "type": "unlock",
+   "node": "fort"
+  },
+  {
+   "type": "parallel",
+   "steps": [
+    {
+     "type": "actor",
+     "actor": "huntress",
+     "action": "face"
+    },
+    {
+     "type": "wait",
+     "duration": 0.5
+    }
+   ]
+  }
+ ],
+ "map": "harbor"
+}

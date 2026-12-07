@@ -1,0 +1,8 @@
+{
+ "id": "potion",
+ "name": "회복약",
+ "hp": 40,
+ "target": "ally",
+ "count": 3,
+ "price": 20
+}

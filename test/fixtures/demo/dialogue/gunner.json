@@ -1,0 +1,7 @@
+{
+  "id": "gunner", "portrait": "gunner", "speaker": { "ko": "사냥꾼 소녀", "en": "Huntress Girl" }, "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "smile", "text": { "ko": "어, 방금 그 달리기 봤어. 꽤 빠르던데?", "en": "Hey, I saw that run. You are pretty quick." }, "next": "b" },
+    { "id": "b", "expr": "neutral", "text": { "ko": "광맥 쪽 길은 내가 알아. 필요하면 불러.", "en": "I know the path to the lode. Call me if you need it." } }
+  ]
+}

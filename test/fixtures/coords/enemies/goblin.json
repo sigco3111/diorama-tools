@@ -1,0 +1,14 @@
+{
+ "id": "goblin",
+ "since": 0,
+ "name": "고블린",
+ "sprite": "e_goblin",
+ "stats": {
+  "hp": 38,
+  "atk": 7,
+  "spd": 6,
+  "def": 2
+ },
+ "exp": 12,
+ "gil": 8
+}
