@@ -1,0 +1,82 @@
+{
+ "id": "main",
+ "nodes": [
+  {
+   "id": "harbor",
+   "name": {
+    "ko": "이음 항구",
+    "en": "Seam Harbor"
+   },
+   "kind": "town",
+   "pos": [
+    -6,
+    0,
+    2
+   ],
+   "links": [
+    "mine",
+    {
+     "to": "fort",
+     "flag": "never_set_flag"
+    }
+   ]
+  },
+  {
+   "id": "mine",
+   "name": {
+    "ko": "광맥 섬",
+    "en": "Lode Isle"
+   },
+   "kind": "dungeon",
+   "pos": [
+    -1,
+    1,
+    -4
+   ],
+   "links": [
+    "harbor",
+    {
+     "to": "gap",
+     "flag": "mine_boss_defeated"
+    }
+   ]
+  },
+  {
+   "id": "fort",
+   "name": {
+    "ko": "요새 섬",
+    "en": "Bastion Isle"
+   },
+   "kind": "town",
+   "pos": [
+    1,
+    0,
+    5
+   ],
+   "links": [
+    "harbor",
+    {
+     "to": "gap",
+     "flag": "mine_boss_defeated"
+    }
+   ]
+  },
+  {
+   "id": "gap",
+   "name": {
+    "ko": "공백의 틈",
+    "en": "The Void Gap"
+   },
+   "kind": "dungeon",
+   "pos": [
+    6,
+    2,
+    0
+   ],
+   "links": [
+    "mine",
+    "fort"
+   ]
+  }
+ ]
+}

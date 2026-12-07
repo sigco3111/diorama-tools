@@ -1,0 +1,12 @@
+{
+  "id": "harbor_intro", "skippable": true,
+  "note": "좌표는 맵 셀 [x,z] 2D로 통일 (월드 변환은 호스트). 트리거: harbor 맵 이벤트 harbor_intro (enter, once).",
+  "steps": [
+    { "type": "camera", "to": { "target": [5, 16] }, "duration": 0 },
+    { "type": "camera", "to": { "target": [13, 23] }, "duration": 1.2, "ease": "inout" },
+    { "type": "wait", "duration": 0.6 },
+    { "type": "camera", "to": { "target": [5, 16] }, "duration": 0.8, "ease": "inout" },
+    { "type": "dialogue", "ref": "ch1_intro" },
+    { "type": "set", "flag": "harbor_intro_done" }
+  ]
+}

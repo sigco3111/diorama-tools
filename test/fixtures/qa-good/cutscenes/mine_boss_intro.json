@@ -1,0 +1,9 @@
+{
+  "id": "mine_boss_intro", "skippable": true,
+  "note": "트리거: mine 맵 이벤트 boss_intro (enter, once, 앵커 [40,9]). 컷신은 전투 종료를 기다리지 않음: emit start_boss 이후 전투는 호스트가 실행, 승리 시 호스트가 mine_boss_defeated 설정.",
+  "steps": [
+    { "type": "camera", "to": { "target": [40, 9] }, "duration": 0.8, "ease": "inout" },
+    { "type": "dialogue", "ref": "ch2_boss_intro" },
+    { "type": "emit", "name": "start_boss", "data": { "map": "mine", "group": "boss" } }
+  ]
+}

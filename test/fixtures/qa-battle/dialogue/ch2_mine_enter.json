@@ -1,0 +1,10 @@
+{
+  "id": "ch2_mine_enter", "portrait": "wanderer",
+  "speaker": { "ko": "떠돌이 마법사", "en": "Wandering Mage" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "광맥 섬. 대지의 이음을 물들이는 이음석이 나는 곳이야.", "en": "Lode Isle. Where seamstone, the dye of the Land's seams, is dug." }, "next": "b" },
+    { "id": "b", "expr": "surprised", "text": { "ko": "...광맥의 결이 흐려. 이건 마모가 아니야. 누가 일부러 헤집은 흔적이 있어.", "en": "...The lode's grain is dulled. This is not wear. Someone has been picking at it." }, "next": "c" },
+    { "id": "c", "expr": "neutral", "text": { "ko": "조심해. 뼈 괴물들은 공백 냄새를 맡고 모여들어.", "en": "Be careful. Bone monsters gather where they smell the Void." } }
+  ]
+}

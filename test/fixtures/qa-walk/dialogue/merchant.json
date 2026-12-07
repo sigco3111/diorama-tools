@@ -1,0 +1,9 @@
+{
+  "id": "merchant", "portrait": "knight",
+  "speaker": { "ko": "항구 상인", "en": "Harbor Merchant" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "smile", "text": { "ko": "어서 오시게! 이음 항구에서 가장 튼튼한 가게일세.", "en": "Welcome! The sturdiest shop in Seam Harbor." }, "next": "b" },
+    { "id": "b", "expr": "neutral", "text": { "ko": "회복약과 정령약은 광맥 길의 필수품이야. 챙겨 가게.", "en": "Potions and ethers are lode-road essentials. Stock up." } }
+  ]
+}

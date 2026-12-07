@@ -1,0 +1,10 @@
+{
+  "id": "ch1_seam_edge_post", "portrait": "wanderer",
+  "speaker": { "ko": "떠돌이 마법사", "en": "Wandering Mage" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "이제 바늘을 들어. 풀린 올을 따라 천천히. 이음은 억지로 당기는 게 아니야.", "en": "Needle up. Follow the loosened thread, slowly. A seam is not forced." }, "next": "b" },
+    { "id": "b", "expr": "smile", "text": { "ko": "...해냈군. 첫 수선치고 나쁘지 않아. 아니, 좋아.", "en": "...Done. Not bad for a first mend. No, good." }, "next": "c" },
+    { "id": "c", "expr": "neutral", "text": { "ko": "이게 수선공의 일이야. 대지가 아플 때 기워 주는 것. 기억해 둬.", "en": "This is a repairer's work. Mending the Land when it hurts. Remember it." } }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "mine_gate", "skippable": true,
+  "note": "트리거: harbor 맵 이벤트 mine_gate (talk, target huntress). 대화 선택 수락(index 0)은 호스트가 choice 이벤트로 받아 퀘스트 ch1_goblin_cull 시작과 동료 합류 처리.",
+  "steps": [
+    { "type": "camera", "to": { "target": [6, 14] }, "duration": 0.6, "ease": "inout" },
+    { "type": "dialogue", "ref": "ch1_gunner_offer" },
+    { "type": "set", "flag": "mine_gate_seen" }
+  ]
+}

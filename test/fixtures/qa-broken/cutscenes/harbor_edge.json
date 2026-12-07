@@ -1,0 +1,9 @@
+{
+  "id": "harbor_edge", "skippable": true,
+  "note": "제안: harbor 맵에 이벤트 앵커 추가 필요 {\"id\":\"harbor_edge\",\"anchor\":[13,23],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"harbor_intro_done\"]},\"script\":\"harbor_edge\"}. 보스와 같은 패턴: emit start_battle 후 결과는 호스트, 승리 시 호스트가 seam_edge_battle_won 설정.",
+  "steps": [
+    { "type": "camera", "to": { "target": [13, 23] }, "duration": 0.8, "ease": "inout" },
+    { "type": "dialogue", "ref": "ch1_seam_edge_pre" },
+    { "type": "emit", "name": "start_battle", "data": { "enemies": ["void_sprite"] } }
+  ]
+}

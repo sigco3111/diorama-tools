@@ -1,0 +1,10 @@
+{
+  "id": "wanderer", "portrait": "wanderer", "speaker": { "ko": "떠돌이 마법사", "en": "Wandering Mage" }, "start": "hello",
+  "nodes": [
+    { "id": "hello", "expr": "neutral", "text": { "ko": "그 섬의 이음이 풀리고 있어. 보이지? 저 틈 사이로 공백이 스며들어.", "en": "The seams of this isle are coming loose. See the gap? The Void seeps through it." }, "next": "ask" },
+    { "id": "ask", "expr": "surprised", "text": { "ko": "너, 손에 든 그 바늘... 수선공이니?", "en": "That needle in your hand... are you a repairer?" },
+      "choices": [ { "text": { "ko": "견습생이에요.", "en": "Just an apprentice." }, "next": "apprentice" }, { "text": { "ko": "아직 모르겠어요.", "en": "I am not sure yet." }, "next": "unsure" } ] },
+    { "id": "apprentice", "expr": "smile", "text": { "ko": "견습이면 충분해. 이음은 배우는 손이 기워 가는 거니까.", "en": "An apprentice will do. Seams are mended by hands that are still learning." } },
+    { "id": "unsure", "expr": "smile", "text": { "ko": "모르는 채로 시작하는 게 수선공이지. 따라와, 항구까지 같이 가자.", "en": "Starting without knowing is what a repairer does. Come, let us walk to the harbor." } }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "mine_enter",
+ "skippable": true,
+ "note": "트리거: mine 맵 이벤트 mine_enter (enter, once). 좌표는 맵 셀 [x,z] 2D.",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "target": [
+     5,
+     16
+    ]
+   },
+   "duration": 0
+  },
+  {
+   "type": "camera",
+   "to": {
+    "target": [
+     40,
+     8
+    ]
+   },
+   "duration": 1.4,
+   "ease": "inout"
+  },
+  {
+   "type": "wait",
+   "duration": 0.5
+  },
+  {
+   "type": "camera",
+   "to": {
+    "target": [
+     5,
+     16
+    ]
+   },
+   "duration": 0.9,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch2_mine_enter"
+  },
+  {
+   "type": "set",
+   "flag": "mine_enter_seen"
+  },
+  {
+   "type": "wait",
+   "duration": 500
+  }
+ ]
+}

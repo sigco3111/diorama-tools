@@ -1,0 +1,13 @@
+{
+ "id": "void_sprite",
+ "since": 0,
+ "name": "공백 정령",
+ "stats": {
+  "hp": 20,
+  "atk": 4,
+  "def": 1,
+  "spd": 5
+ },
+ "exp": 14,
+ "gil": 9
+}

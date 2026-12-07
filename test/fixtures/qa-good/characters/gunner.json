@@ -1,0 +1,25 @@
+{
+ "id": "gunner",
+ "since": 0,
+ "name": "사냥꾼 소녀",
+ "accent": "#d05a4a",
+ "sprite": "lm_hu2",
+ "stats": {
+  "hp": 48,
+  "mp": 14,
+  "atk": 11,
+  "mag": 3,
+  "spd": 9,
+  "def": 3
+ },
+ "skills": [
+  "aimed_shot",
+  "volley"
+ ],
+ "limit": {
+  "name": "일점 관통",
+  "power": 6.0,
+  "kind": "phys",
+  "target": "one"
+ }
+}

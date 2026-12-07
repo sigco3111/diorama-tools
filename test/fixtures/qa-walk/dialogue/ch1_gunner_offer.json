@@ -1,0 +1,16 @@
+{
+  "id": "ch1_gunner_offer", "portrait": "gunner",
+  "speaker": { "ko": "사냥꾼 소녀", "en": "Huntress Girl" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "광맥 길을 찾는 얼굴이네. 요즘 그쪽 분위기가 심상치 않아.", "en": "You have the look of someone seeking the lode road. It has been uneasy that way lately." }, "next": "b" },
+    { "id": "b", "expr": "neutral", "text": { "ko": "이음이 풀리면서 고블린들이 틈으로 넘어와. 창고까지 털렸어.", "en": "With the seam loose, goblins slip through. They raided the storehouse." }, "next": "ask" },
+    { "id": "ask", "expr": "neutral", "text": { "ko": "4마리만 잡아줘. 그러면 광맥 길 안내는 내가 해줄게.", "en": "Cull four of them, and I will guide you to the lode myself." },
+      "choices": [
+        { "text": { "ko": "도와줄게요.", "en": "I will help." }, "next": "accept" },
+        { "text": { "ko": "조금 이따요.", "en": "In a bit." }, "next": "later" }
+      ] },
+    { "id": "accept", "expr": "smile", "text": { "ko": "역시, 눈썰미 좋은 사람은 말이 빨라. 부탁해!", "en": "Knew it. Sharp eyes, quick answers. Thanks!" } },
+    { "id": "later", "expr": "neutral", "text": { "ko": "그래. 근데 고블린은 기다리는 동안에도 물어 뜯어.", "en": "Sure. But goblins chew while you wait." } }
+  ]
+}

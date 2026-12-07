@@ -1,0 +1,19 @@
+{
+ "id": "skeleton",
+ "since": 0,
+ "name": "해골 병사",
+ "sprite": "e_skeleton",
+ "elem": {
+  "weak": [
+   "fire"
+  ]
+ },
+ "stats": {
+  "hp": 54,
+  "atk": 9,
+  "spd": 5,
+  "def": 4
+ },
+ "exp": 0,
+ "gil": 0
+}

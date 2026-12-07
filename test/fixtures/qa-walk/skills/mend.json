@@ -1,0 +1,8 @@
+{
+ "id": "mend",
+ "name": "수선(회복)",
+ "kind": "heal",
+ "power": 2.6,
+ "mp": 4,
+ "target": "ally"
+}

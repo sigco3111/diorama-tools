@@ -1,0 +1,9 @@
+{
+  "id": "ch1_seam_edge_pre", "portrait": "wanderer",
+  "speaker": { "ko": "떠돌이 마법사", "en": "Wandering Mage" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "왔군. 봐, 실이 튼 니트처럼 올이 풀려 있어.", "en": "There. Loose like a snagged knit." }, "next": "b" },
+    { "id": "b", "expr": "surprised", "text": { "ko": "풀린 자리에서 공백이 얼굴을 내밀기도 해. 조심해.", "en": "The Void can put a face on a loosened place. Careful." } }
+  ]
+}

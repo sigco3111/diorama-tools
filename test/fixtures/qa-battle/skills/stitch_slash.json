@@ -1,0 +1,8 @@
+{
+ "id": "stitch_slash",
+ "name": "바늘 베기",
+ "kind": "phys",
+ "power": 2.4,
+ "mp": 4,
+ "target": "one"
+}

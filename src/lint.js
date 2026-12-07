@@ -217,7 +217,7 @@ export function lint(dataDir, opts = {}) {
       for (const rf of e.trigger?.requires_flags || []) seamFlags.push({ w, where: `event ${e.id} requires_flags`, flag: rf });
       if (e.trigger?.type === 'flag' && e.trigger.flag !== undefined) seamFlags.push({ w, where: `event ${e.id} trigger`, flag: e.trigger.flag });
       if (e.sets !== undefined || e.setFlag !== undefined) add(mp.schema >= 2 ? 'error' : 'warn', w, `event ${e.id}: sets flags directly; use a cutscene set step`);
-      if (e.script === undefined) add('error', w, `event ${e.id}: no script id`);
+      if (e.script === undefined) add('error', w, `event ${e.id}: no script id` + (e.setFlags ? ' (uses setFlags, which neither the engine nor main.js reads: the flag would never be set; attach a cutscene with a set step)' : ''));
       else if (!scriptIds.has(e.script)) add(String(e.script).endsWith('_todo') ? 'warn' : 'error', w, `event ${e.id}: script "${e.script}" ${String(e.script).endsWith('_todo') ? 'is a placeholder' : 'does not exist in data/cutscenes'}`);
     }
     const eg = new Set(); const enc = mp.encounters;
@@ -229,7 +229,7 @@ export function lint(dataDir, opts = {}) {
   for (const [f, wd] of Object.entries(data.world)) for (const n of wd.nodes || []) if (n.map !== undefined && !has.maps.has(n.map)) add('error', `world/${f}.json`, `node ${n.id}: map "${n.map}" does not exist`);
 
   // quests
-  const flagsSet = new Set();
+  const flagsSet = new Set(); const npcIds = new Set(Object.values(data.maps).flatMap((mp) => (mp.npcs || []).map((n) => n.id)));
   for (const ev of Object.values(data.events)) for (const s of ev.steps || []) if (s.type === 'setFlag') flagsSet.add(s.flag ?? s.key ?? s.name);
   for (const [f, q] of Object.entries(data.quests)) {
     const w = `quests/${f}.json`;
@@ -238,10 +238,10 @@ export function lint(dataDir, opts = {}) {
     for (const [i, s] of (q.steps || []).entries()) {
       if (!STEP_TYPES_QUEST.includes(s.type)) { add('error', w, `step ${i}: unknown type "${s.type}"`); continue; }
       if (!(s.need >= 1)) add('error', w, `step ${i}: need must be >= 1`);
-      const tbl = { kill: has.enemies, talk: dlgIds, fetch: has.items, reach: new Set([...nodeIds, ...has.maps, ...Object.values(data.maps).flatMap((m) => (m.zones || []).map((z) => z.id))]) }[s.type];
+      const tbl = { kill: has.enemies, talk: new Set([...dlgIds, ...npcIds]), fetch: has.items, reach: new Set([...nodeIds, ...has.maps, ...Object.values(data.maps).flatMap((m) => (m.zones || []).map((z) => z.id))]) }[s.type];
       if (s.target === undefined) add('error', w, `step ${i}: no target`); else if (tbl.size && !tbl.has(s.target)) add('error', w, `step ${i} (${s.type}): target "${s.target}" does not exist`);
     }
-    if (q.giver !== undefined && !dlgIds.has(q.giver) && !has.characters.has(q.giver)) add('warn', w, `giver "${q.giver}" is not a dialogue or character id`);
+    if (q.giver !== undefined && !dlgIds.has(q.giver) && !has.characters.has(q.giver) && !npcIds.has(q.giver)) add('warn', w, `giver "${q.giver}" is not a dialogue or character id`);
     const r = q.reward || {};
     if (!q.reward) add('warn', w, 'quest has no reward');
     for (const it of r.items || []) { const id = typeof it === 'string' ? it : it.id; if (!has.items.has(id)) add('error', w, `reward item "${id}" does not exist`); }
@@ -275,19 +275,19 @@ export function lint(dataDir, opts = {}) {
     if (t?.type === 'flag') { const fl = t.flag ?? t.key ?? t.name; if (fl !== undefined && !flagsSet.has(fl)) add('warn', w, `trigger waits for flag "${fl}" but no event sets it`); }
   }
   // story/chapters.json + profiles
-  const chp = join(dataDir, 'story/chapters.json');
-  if (existsSync(chp)) {
+  const chFiles = existsSync(join(dataDir, 'story')) ? readdirSync(join(dataDir, 'story')).filter((f) => /^chapters.*\.json$/.test(f)).sort() : [];
+  if (chFiles.length) {
     try {
-      const ch = JSON.parse(readFileSync(chp, 'utf8')); const cid = new Set();
+      const ch = { chapters: [] }; for (const f of chFiles) { const j = JSON.parse(readFileSync(join(dataDir, 'story', f), 'utf8')); ch.scope ??= j.scope; ch.chapters.push(...(j.chapters || [])); } const cid = new Set();
       if (ch.scope) bi('story/chapters.json', ch.scope, 'scope');
       for (const c of ch.chapters || []) {
         const w = 'story/chapters.json';
         if (cid.has(c.id)) add('error', w, `duplicate chapter "${c.id}"`); cid.add(c.id);
         bi(w, c.title, `chapter ${c.id}.title`);
         for (const n of c.nodes || []) if (!nodeIds.has(n)) add('warn', w, `chapter ${c.id}: node "${n}" is not in the world yet (planned node?)`);
-        for (const k of ['quests', 'cutscenes']) for (const r of c[k] || []) if (!(data[k === 'quests' ? 'quests' : 'cutscenes'][r])) add('error', w, `chapter ${c.id}: ${k} "${r}" does not exist`);
+        for (const k of ['quests', 'cutscenes']) for (const r0 of c[k] || []) { const r = typeof r0 === 'object' && r0 ? r0.id : r0; if (!(data[k === 'quests' ? 'quests' : 'cutscenes'][r])) add(false ? 'warn' : 'error', w, `chapter ${c.id}: ${k} "${r}" does not exist${false ? ' (listed in pending-content.json)' : ''}`); }
       }
-      for (const [qid, q] of Object.entries(data.quests)) if (q.chapter !== undefined && !cid.has(q.chapter)) add('error', `quests/${qid}.json`, `chapter "${q.chapter}" is not in story/chapters.json`);
+      for (const [qid, q] of Object.entries(data.quests)) if (q.chapter !== undefined && !cid.has(q.chapter)) { const num = (x) => +(String(x).match(/\d+/) || [NaN])[0]; const maxN = Math.max(...[...cid].map(num).filter((n) => !isNaN(n)), 0); const future = !isNaN(num(q.chapter)) && num(q.chapter) > maxN || /^epilogue/.test(q.chapter); add(future ? 'warn' : 'error', `quests/${qid}.json`, `chapter "${q.chapter}" is not in story/chapters*.json` + (future ? ' (later than the last defined chapter: planned?)' : '')); }
     } catch (e) { add('error', 'story/chapters.json', 'invalid JSON'); }
   }
   // cutscenes (world engine contract): dialogue/camera/wait/actor/set/unlock/emit/parallel
@@ -334,5 +334,12 @@ export function lint(dataDir, opts = {}) {
   for (const mp of Object.values(data.maps)) for (const p of mp.props || []) if (p.flag) setFlags.add(p.flag);
   const host = new Set(opts.hostFlags || []);
   for (const sf of seamFlags) if (!setFlags.has(sf.flag) && !host.has(sf.flag)) add('warn', sf.w, `${sf.where}: flag "${sf.flag}" is never set by any cutscene/event/prop`);
+  const pf = join(dataDir, 'pending-content.json');
+  if (existsSync(pf)) {
+    try {
+      const pend = JSON.parse(readFileSync(pf, 'utf8')); const P = new Set(Object.values(pend).filter(Array.isArray).flat());
+      for (const r of out) if (r.level === 'error' && /does not exist/.test(r.msg)) { const q = [...r.msg.matchAll(/"([^"]+)"/g)].map((x) => x[1]); if (q.some((x) => P.has(x))) { r.level = 'warn'; r.msg += ' (pending content: listed in pending-content.json)'; } }
+    } catch { /* ignore */ }
+  }
   return out;
 }

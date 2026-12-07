@@ -1,0 +1,9 @@
+{
+ "id": "ember",
+ "name": "불씨",
+ "kind": "magic",
+ "power": 2.0,
+ "mp": 6,
+ "target": "all",
+ "elem": "fire"
+}

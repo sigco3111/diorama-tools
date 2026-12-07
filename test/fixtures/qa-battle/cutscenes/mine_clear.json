@@ -1,0 +1,11 @@
+{
+  "id": "mine_clear", "skippable": true,
+  "note": "트리거: mine 맵 이벤트 mine_clear (flag mine_boss_defeated). 건너뛰어도 set/emit은 순서대로 적용됨. seamstone 아이템은 콘텐츠 담당 신규 아이템 제안(계약 노트 참조).",
+  "steps": [
+    { "type": "camera", "to": { "target": [42, 8] }, "duration": 0.6, "ease": "inout" },
+    { "type": "dialogue", "ref": "ch2_mine_clear" },
+    { "type": "emit", "name": "give_item", "data": { "item": "seamstone", "count": 1 } },
+    { "type": "emit", "name": "recruit", "data": { "character": "miner" } },
+    { "type": "set", "flag": "mine_cleared" }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "ch1_goblin_cull",
+ "chapter": "ch1",
+ "title": {
+  "ko": "창고의 고블린",
+  "en": "Goblins in the Storehouse"
+ },
+ "giver": "gunner",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "skeleton_king",
+   "need": 4
+  }
+ ],
+ "reward": {
+  "gil": 30,
+  "exp": 20
+ },
+ "dialogue": {
+  "none": "ch1_gunner_offer",
+  "active": "ch1_gunner_active",
+  "ready": "ch1_gunner_ready",
+  "claimed": "ch1_gunner_claimed"
+ },
+ "note": "기존 main.js 하드코딩 퀘스트(id goblin, need 4)와 동일 규격. 수락은 mine_gate 컷신의 choice index 0에서 호스트가 시작."
+}

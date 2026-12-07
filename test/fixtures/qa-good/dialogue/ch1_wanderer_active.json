@@ -1,0 +1,8 @@
+{
+  "id": "ch1_wanderer_active", "portrait": "wanderer",
+  "speaker": { "ko": "떠돌이 마법사", "en": "Wandering Mage" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "남쪽 둑 초원이야. 풀린 곳에 서면 내가 옆에서 봐 줄게.", "en": "The south shore meadow. Stand at the loosened spot and I will watch over you." } }
+  ]
+}

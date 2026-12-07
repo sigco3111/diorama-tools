@@ -1,0 +1,10 @@
+{
+  "id": "ch2_mine_clear", "portrait": "miner",
+  "speaker": { "ko": "광부 청년", "en": "Young Miner" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "smile", "text": { "ko": "들려? 광맥이 다시 울고 있어. 네가 해낸 거야.", "en": "Hear that? The lode hums again. You did that." }, "next": "b" },
+    { "id": "b", "expr": "neutral", "text": { "ko": "이 이음석을 가져가. 바늘을 단련하는 데 이만한 게 없을 거야.", "en": "Take this seamstone. Nothing tempers a needle better." }, "next": "c" },
+    { "id": "c", "expr": "neutral", "text": { "ko": "그리고... 나도 같이 갈래. 이 광맥을 다시 이렇게 만든 놈을 찾고 싶어.", "en": "And... I am coming with you. I want to find whoever did this to my lode." } }
+  ]
+}

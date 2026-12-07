@@ -1,0 +1,1 @@
+{"gil":10,"exp":3,"lv":1,"party":{"apprentice":{"hp":50}},"inv":{"potion":3,"ether":1,"phoenix":1},"quest":{"id":"ch1_goblin_cull","state":"active","have":2,"need":4},"world":{"current":"harbor","unlocked":["harbor","mine"],"visited":["harbor"],"flags":["mine_cleared"]}}

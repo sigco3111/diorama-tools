@@ -1,0 +1,27 @@
+{
+ "id": "wanderer",
+ "since": 0,
+ "name": "떠돌이 마법사",
+ "accent": "#8a6ad0",
+ "sprite": "lm_wz",
+ "stats": {
+  "hp": 40,
+  "mp": 40,
+  "atk": 4,
+  "mag": 12,
+  "mdef": 8,
+  "spd": 6,
+  "def": 2
+ },
+ "skills": [
+  "spark",
+  "ember",
+  "mist_slow"
+ ],
+ "limit": {
+  "name": "공백 가르기",
+  "power": 4.6,
+  "kind": "magic",
+  "target": "all"
+ }
+}

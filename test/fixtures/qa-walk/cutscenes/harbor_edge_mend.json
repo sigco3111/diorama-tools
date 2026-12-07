@@ -1,0 +1,9 @@
+{
+  "id": "harbor_edge_mend", "skippable": true,
+  "note": "제안: harbor 맵에 이벤트 앵커 추가 필요 {\"id\":\"harbor_edge_mend\",\"anchor\":[13,23],\"trigger\":{\"type\":\"flag\",\"flag\":\"seam_edge_battle_won\"},\"script\":\"harbor_edge_mend\"}. 여기서 seam_edge_mended를 설정해 퀘스트 ch1_mend_edge ready 조건이 됨.",
+  "steps": [
+    { "type": "camera", "to": { "target": [13, 23] }, "duration": 0.8, "ease": "inout" },
+    { "type": "dialogue", "ref": "ch1_seam_edge_post" },
+    { "type": "set", "flag": "seam_edge_mended" }
+  ]
+}

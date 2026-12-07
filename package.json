@@ -1,12 +1,13 @@
 {
  "name": "diorama-tools",
- "version": "0.1.0",
+ "version": "0.2.1",
  "type": "module",
  "license": "MIT",
  "bin": {
   "diorama-validate": "bin/validate.js",
   "diorama-lint": "bin/lint.js",
-  "diorama-preview": "bin/preview.js"
+  "diorama-preview": "bin/preview.js",
+  "diorama-qa": "bin/qa.js"
  },
  "scripts": {
   "test": "node --test"

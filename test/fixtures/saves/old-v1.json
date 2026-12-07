@@ -1,0 +1,1 @@
+{"gil":150,"exp":60,"lv":2,"party":{"apprentice":{"hp":50},"gunner":{"hp":40},"ghost":{"hp":1}},"inv":{"potion":3,"elixir":2},"quest":{"id":"goblin","state":"claimed2","have":9,"need":4},"world":{"current":"atlantis","unlocked":["harbor","mine"],"visited":["harbor"],"flags":["mine_cleared","old_flag"]}}

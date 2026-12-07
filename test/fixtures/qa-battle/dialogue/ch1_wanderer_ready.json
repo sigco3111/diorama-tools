@@ -1,0 +1,9 @@
+{
+  "id": "ch1_wanderer_ready", "portrait": "wanderer",
+  "speaker": { "ko": "떠돌이 마법사", "en": "Wandering Mage" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "surprised", "text": { "ko": "가장자리가 다시 이어졌어. 네가 기운 거지?", "en": "The edge is joined again. Your work?" }, "next": "b" },
+    { "id": "b", "expr": "smile", "text": { "ko": "견습이라고 했지? 이 정도면 견습이 아니라 수선공이야.", "en": "Apprentice, you said? This is no apprentice's work. This is a repairer." } }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "ch2_boss_intro", "portrait": "wanderer",
+  "speaker": { "ko": "떠돌이 마법사", "en": "Wandering Mage" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "surprised", "text": { "ko": "저것 봐. 광맥의 파수꾼이 공백에 부식됐어. 이음을 지키던 것이 이음을 갉아먹고 있어.", "en": "Look. The lode's warden is corroded by the Void. What guarded the seam now gnaws it." }, "next": "b" },
+    { "id": "b", "expr": "neutral", "text": { "ko": "쓰러뜨려야 해. 저게 무너져야 광맥이 다시 숨을 쉬어.", "en": "It must fall. Only then will the lode breathe again." } }
+  ]
+}

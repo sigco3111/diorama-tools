@@ -1,0 +1,9 @@
+{
+  "id": "ch1_gunner_ready", "portrait": "gunner",
+  "speaker": { "ko": "사냥꾼 소녀", "en": "Huntress Girl" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "surprised", "text": { "ko": "벌써? 광맥에서 단련된 솜씨도 아닌 것 같은데... 대단해.", "en": "Already? And you are not even lode-tempered... impressive." }, "next": "b" },
+    { "id": "b", "expr": "smile", "text": { "ko": "자, 사냥 몫. 약속대로 광맥 길은 내가 안내할게. 언제든 불러.", "en": "Your share. As promised, I will guide you to the lode. Call me any time." } }
+  ]
+}

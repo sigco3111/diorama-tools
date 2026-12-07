@@ -1,0 +1,8 @@
+{
+ "id": "phoenix",
+ "name": "불사조 깃",
+ "revive": 0.3,
+ "target": "ally",
+ "count": 1,
+ "price": 120
+}

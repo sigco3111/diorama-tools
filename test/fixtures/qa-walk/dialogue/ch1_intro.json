@@ -1,0 +1,11 @@
+{
+  "id": "ch1_intro", "portrait": "apprentice",
+  "speaker": { "ko": "수선공 견습생", "en": "Apprentice Repairer" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "도착했다. 이음 항구. 스승이 말하던, 대지의 가장자리가 시작되는 곳.", "en": "Here it is. Seam Harbor. Where the edge of the Land begins, like Master said." }, "next": "b" },
+    { "id": "b", "expr": "neutral", "text": { "ko": "뱃사람들이 하늘에 떠 있는 섬을 당연하다는 듯 오가고 있어.", "en": "Sailors come and go between islands in the sky like it is nothing." }, "next": "c" },
+    { "id": "c", "expr": "surprised", "text": { "ko": "...저쪽 가장자리. 빛이 어색하게 갈라져 있어. 설마, 이음이 풀린 걸까.", "en": "...That edge over there. The light splits oddly. Do not tell me a seam came loose." }, "next": "d" },
+    { "id": "d", "expr": "neutral", "text": { "ko": "떠돌이 마법사라면 이 근처에 있겠지. 먼저 물어보자.", "en": "The wandering mage should be around. I will ask him first." } }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+ "id": "volley",
+ "name": "연발 사격",
+ "kind": "phys",
+ "power": 1.5,
+ "mp": 7,
+ "target": "all"
+}

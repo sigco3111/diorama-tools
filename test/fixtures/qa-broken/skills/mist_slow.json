@@ -1,0 +1,12 @@
+{
+ "id": "mist_slow",
+ "name": "안개 늪",
+ "kind": "status",
+ "power": 0,
+ "mp": 5,
+ "target": "one",
+ "status": {
+  "id": "slow",
+  "turns": 3
+ }
+}

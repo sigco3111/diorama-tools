@@ -1,0 +1,10 @@
+{
+  "id": "miner", "portrait": "miner",
+  "speaker": { "ko": "광부 청년", "en": "Young Miner" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "광맥에 온 거라면 조심해. 요즘 갱도에서 뼈들이 걸어 다녀.", "en": "If you are here for the lode, be careful. Bones walk the shafts these days." }, "next": "b" },
+    { "id": "b", "expr": "surprised", "text": { "ko": "그리고 이음석이... 빛을 잃고 있어. 광맥이 울지 않아. 태어나서 처음이야.", "en": "And the seamstone... it is losing its light. The lode does not hum. First time in my life." }, "next": "c" },
+    { "id": "c", "expr": "neutral", "text": { "ko": "깊은 곳의 심장까지 간다면, 내 곡괭이가 도움이 될지도 몰라.", "en": "If you mean to reach the heart down below, my pickaxe might be of use." } }
+  ]
+}

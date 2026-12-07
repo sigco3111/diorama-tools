@@ -1,0 +1,8 @@
+{
+  "id": "ch1_gunner_active", "portrait": "gunner",
+  "speaker": { "ko": "사냥꾼 소녀", "en": "Huntress Girl" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "아직이야? 4마리, 잊지 마. 항구 주변에서 어슬렁거려.", "en": "Not yet? Four, remember. They skulk around the harbor." } }
+  ]
+}

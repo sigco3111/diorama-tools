@@ -45,6 +45,24 @@ node bin/preview.js <dataDir> [out.html] [--game 게임루트] [--i18n 사전.js
 
 월드맵 그래프, 맵(구역/스폰/NPC/출구/이벤트), 대사 흐름(ko/en 병기), 퀘스트, 컷신, 점검 결과를 한 HTML에 그립니다. 게임 폴더에 `assets/fonts/Galmuri11.woff2`가 있으면 한글 글꼴로 씁니다.
 
+## diorama-qa (데이터 로직 QA 봇)
+
+브라우저 없이 데이터와 엔진 순수 로직만으로 진행 불가, 재도전, 보상, 인카운트를 점검합니다. 브라우저 터치 QA는 게임 저장소 쪽(shard-isles/qa)이 맡습니다.
+
+```
+node bin/qa.js <dataDir> [--only flags,content,battle,walk,save] [--host-flags a,b] [--seeds 40] [--snapshot save.json] [--baseline 옛_data_폴더] [--strict] [--jsonl out.jsonl]
+```
+
+| 검사 | 하는 일 |
+|---|---|
+| flags | 시작 노드부터 월드 잠금, 컷신 set/unlock, 이벤트 조건을 따라가며 도달 불가 노드/맵/이벤트/flag 게이트를 찾음 |
+| content | 진행 불가 퀘스트(대상 없음), 안내 목적지 없음, 보상 0, 연속 인카운트(steps/rate/스폰 위치), 이벤트 전투 재도전 |
+| battle | 엔진 ATB와 자동 전투로 그룹별 시드 고정 시뮬레이션: 승률, 끝나지 않는 전투, 연속 4전 소모, 너무 쉬운 보스. 레벨/장비는 반영 안 함(시작 파티 기준) |
+| walk | 엔진 cutscene.js/worldmap.js로 스토리 순서대로 실제 재생: 멈춰서 끝나지 않는 컷신, 대사 무한 반복, 건너뛰기로 진행 flag를 잃는 컷신, 선택지별 완주 |
+| save | 세이브 JSON(shard-isles-save-v1 + 선택적 world)이 현재 데이터와 맞는지, 옛 data 대비 사라진 id |
+
+--jsonl 한 줄: {scenario, checks:[{id,level,where,msg,pass}], pass, screenshot:null}. 종료 코드 1이면 FAIL.
+
 ## 테스트
 
 ```
@@ -66,6 +84,8 @@ bin/validate.js         스키마 검증 CLI
 bin/lint.js             참조·번역 점검 CLI
 bin/preview.js          HTML 미리보기
 src/lint.js             점검 로직
+bin/qa.js               데이터 로직 QA 봇
+src/qa/                 flags, content, battle, walk, save
 test/fixtures/          demo, broken
 test/validate.test.js   검증기 테스트
 ```

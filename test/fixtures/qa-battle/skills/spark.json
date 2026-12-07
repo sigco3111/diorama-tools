@@ -1,0 +1,9 @@
+{
+ "id": "spark",
+ "name": "스파크",
+ "kind": "magic",
+ "power": 2.4,
+ "mp": 4,
+ "target": "one",
+ "elem": "lightning"
+}

@@ -1,0 +1,413 @@
+{
+ "id": "mine",
+ "node": "mine",
+ "kind": "dungeon",
+ "schema": 2,
+ "name": {
+  "ko": "광맥 섬",
+  "en": "Lode Isle"
+ },
+ "grid": {
+  "X": 48,
+  "Y": 24,
+  "Z": 32,
+  "vs": 0.25
+ },
+ "generator": {
+  "type": "isle",
+  "seed": 31,
+  "edge": 0.96,
+  "heightBase": 14,
+  "heightAmp": [
+   1.6,
+   1.0
+  ],
+  "palette": "dungeon",
+  "trees": {
+   "density": 0
+  },
+  "rockWalls": [
+   [
+    14,
+    6,
+    15,
+    13
+   ],
+   [
+    14,
+    19,
+    15,
+    26
+   ],
+   [
+    30,
+    6,
+    31,
+    12
+   ],
+   [
+    30,
+    20,
+    31,
+    26
+   ]
+  ],
+  "wallHeight": 4,
+  "note": "rockWalls are grid rects raised by wallHeight voxels and non-walkable"
+ },
+ "zones": [
+  {
+   "id": "entry",
+   "type": "safe",
+   "rect": [
+    2,
+    14,
+    9,
+    18
+   ],
+   "note": "landing, no encounters"
+  },
+  {
+   "id": "tunnel_a",
+   "type": "path",
+   "rect": [
+    9,
+    15,
+    15,
+    17
+   ]
+  },
+  {
+   "id": "cave_1",
+   "type": "combat",
+   "rect": [
+    15,
+    11,
+    29,
+    21
+   ],
+   "encounterGroup": "g1",
+   "note": "first arena, goblins"
+  },
+  {
+   "id": "side_n",
+   "type": "explore",
+   "rect": [
+    16,
+    5,
+    26,
+    10
+   ],
+   "note": "north nook, chest, shortcut lore"
+  },
+  {
+   "id": "side_s",
+   "type": "explore",
+   "rect": [
+    16,
+    22,
+    26,
+    27
+   ],
+   "note": "south nook, ore vein, optional fight",
+   "encounterGroup": "g_opt"
+  },
+  {
+   "id": "tunnel_b",
+   "type": "path",
+   "rect": [
+    29,
+    15,
+    33,
+    17
+   ]
+  },
+  {
+   "id": "cave_2",
+   "type": "combat",
+   "rect": [
+    33,
+    11,
+    42,
+    21
+   ],
+   "encounterGroup": "g2",
+   "note": "skeletons, void sprite"
+  },
+  {
+   "id": "lode_heart",
+   "type": "boss",
+   "rect": [
+    38,
+    6,
+    45,
+    11
+   ],
+   "encounterGroup": "boss",
+   "note": "boss pocket, reached from cave_2 north edge"
+  },
+  {
+   "id": "harbor_ramp",
+   "type": "path",
+   "rect": [
+    20,
+    27,
+    23,
+    29
+   ],
+   "note": "decorative dead-end ramp, NOT an exit (real exit: to_harbor at entry)",
+   "decor": true
+  }
+ ],
+ "connectors": [
+  {
+   "from": "cave_2",
+   "to": "lode_heart",
+   "rect": [
+    39,
+    10,
+    42,
+    12
+   ]
+  },
+  {
+   "from": "cave_1",
+   "to": "side_n",
+   "rect": [
+    19,
+    10,
+    22,
+    11
+   ]
+  },
+  {
+   "from": "cave_1",
+   "to": "side_s",
+   "rect": [
+    19,
+    21,
+    22,
+    22
+   ]
+  },
+  {
+   "from": "side_s",
+   "to": "harbor_ramp",
+   "rect": [
+    20,
+    26,
+    23,
+    28
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "from_harbor",
+   "pos": [
+    4,
+    16
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "from_gap",
+   "pos": [
+    41,
+    9
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "id": "miner",
+   "sprite": null,
+   "portrait": "miner",
+   "pos": [
+    6,
+    15
+   ],
+   "facing": [
+    1,
+    0
+   ],
+   "dialogue": "miner",
+   "role": "quest_giver",
+   "note": "no miner sprite yet; use portrait-only dialogue trigger or reuse lm_hk2 until a sprite exists"
+  }
+ ],
+ "exits": [
+  {
+   "id": "to_harbor",
+   "pos": [
+    3,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "harbor",
+   "toMap": "harbor",
+   "toSpawn": "from_mine"
+  },
+  {
+   "id": "to_gap",
+   "pos": [
+    41,
+    8
+   ],
+   "radius": 1.5,
+   "toNode": "gap",
+   "toMap": "gap",
+   "toSpawn": "from_mine",
+   "note": "gap map not built yet; integrator may keep this locked",
+   "requiresHint": {
+    "flag": "mine_boss_defeated"
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "chest_n",
+   "type": "chest",
+   "pos": [
+    21,
+    7
+   ],
+   "loot": {
+    "item": "ether",
+    "count": 1
+   },
+   "flag": "chest_mine_n"
+  },
+  {
+   "id": "ore_vein",
+   "type": "node",
+   "pos": [
+    20,
+    25
+   ],
+   "loot": {
+    "item": "potion",
+    "count": 1
+   },
+   "flag": "ore_mine_s"
+  },
+  {
+   "id": "beacon_mid",
+   "type": "save_point",
+   "pos": [
+    31,
+    16
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "mine_enter",
+   "anchor": [
+    5,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true
+   },
+   "script": "mine_enter"
+  },
+  {
+   "id": "boss_intro",
+   "anchor": [
+    40,
+    9
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true
+   },
+   "script": "mine_boss_intro"
+  },
+  {
+   "id": "mine_clear",
+   "anchor": [
+    42,
+    8
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "mine_boss_defeated"
+   },
+   "script": "mine_clear"
+  }
+ ],
+ "encounters": {
+  "g1": {
+   "rate": 0.95,
+   "steps": [
+    1,
+    2
+   ],
+   "groups": [
+    [
+     "goblin",
+     "goblin"
+    ],
+    [
+     "goblin",
+     "goblin",
+     "goblin"
+    ]
+   ]
+  },
+  "g_opt": {
+   "rate": 0.5,
+   "steps": [
+    5,
+    10
+   ],
+   "groups": [
+    [
+     "goblin",
+     "skeleton"
+    ]
+   ]
+  },
+  "g2": {
+   "rate": 0.4,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "skeleton",
+     "skeleton"
+    ],
+    [
+     "skeleton",
+     "void_sprite"
+    ],
+    [
+     "void_sprite",
+     "void_sprite"
+    ]
+   ]
+  },
+  "boss": {
+   "rate": 0,
+   "fixed": [
+    [
+     "skeleton",
+     "void_sprite",
+     "void_sprite"
+    ]
+   ],
+   "note": "placeholder; real boss enemy comes from content-data owner"
+  }
+ }
+}

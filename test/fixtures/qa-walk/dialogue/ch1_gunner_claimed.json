@@ -1,0 +1,8 @@
+{
+  "id": "ch1_gunner_claimed", "portrait": "gunner",
+  "speaker": { "ko": "사냥꾼 소녀", "en": "Huntress Girl" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "광맥 섬 갈 생각이면 불러. 길은 내가 알아.", "en": "If you are headed to Lode Isle, call me. I know the way." } }
+  ]
+}

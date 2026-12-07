@@ -1,0 +1,8 @@
+{
+ "id": "aimed_shot",
+ "name": "조준 사격",
+ "kind": "phys",
+ "power": 2.8,
+ "mp": 4,
+ "target": "one"
+}

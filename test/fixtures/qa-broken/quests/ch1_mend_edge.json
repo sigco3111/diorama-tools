@@ -1,0 +1,31 @@
+{
+ "id": "ch1_mend_edge",
+ "chapter": "ch1",
+ "title": {
+  "ko": "항구 가장자리 수선",
+  "en": "Mend the Harbor Edge"
+ },
+ "giver": "wanderer",
+ "steps": [
+  {
+   "type": "reach",
+   "target": "nowhere_zone",
+   "need": 1
+  }
+ ],
+ "ready_when_flag": "seam_edge_mended",
+ "reward": {
+  "gil": 20,
+  "exp": 15,
+  "items": [
+   "potion"
+  ]
+ },
+ "dialogue": {
+  "none": "ch1_wanderer_offer",
+  "active": "ch1_wanderer_active",
+  "ready": "ch1_wanderer_ready",
+  "claimed": "ch1_wanderer_claimed"
+ },
+ "note": "ready_when_flag는 제안 필드: reach 완료가 아니라 harbor_edge_mend 컷신의 set seam_edge_mended로 ready 전환."
+}

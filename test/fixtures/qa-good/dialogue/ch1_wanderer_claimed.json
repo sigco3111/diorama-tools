@@ -1,0 +1,9 @@
+{
+  "id": "ch1_wanderer_claimed", "portrait": "wanderer",
+  "speaker": { "ko": "떠돌이 마법사", "en": "Wandering Mage" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "가장자리를 기웠으니, 이제 심장을 봐야 해. 광맥 섬의 이음석이 필요해져.", "en": "You mended the edge; now for the heart. You will need seamstone from Lode Isle." }, "next": "b" },
+    { "id": "b", "expr": "neutral", "text": { "ko": "그걸로 바늘을 단련해야 큰 이음도 기울 수 있어. 사냥꾼이 길을 안다니 같이 가자고 해.", "en": "Temper your needle with it and you can mend larger seams. The huntress knows the road; ask her along." } }
+  ]
+}
