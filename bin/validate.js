@@ -8,7 +8,7 @@ const dataDir = resolve(process.argv[2] || 'data');
 const here = dirname(fileURLToPath(import.meta.url));
 const engineDir = resolve(process.argv[3] || join(here, '../../diorama-engine'));
 const { validate } = await import(pathToFileURL(join(engineDir, 'src/core/schema.js')));
-const map = { characters: 'character', enemies: 'enemy' };
+const map = { characters: 'character', enemies: 'enemy', world: 'world' };
 let bad = 0, n = 0; const ids = new Set();
 for (const [dir, schemaName] of Object.entries(map)) {
   const d = join(dataDir, dir); if (!existsSync(d)) continue;
